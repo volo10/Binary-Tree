@@ -1,0 +1,31 @@
+# Traffic Tree - Default Configuration
+
+# Binary Tree Structure
+tree:
+  initial_levels: 4          # Start with 4 levels (15 nodes)
+  token_threshold: 100       # Threshold for triggering expansion
+  max_depth: 20              # Maximum allowed tree depth
+  min_tokens_per_leaf: 0     # Minimum tokens per leaf
+  max_tokens_per_leaf: 500   # Maximum tokens per leaf
+
+# Traffic Simulation
+simulation:
+  min_tokens_per_step: 5     # Minimum tokens added per step
+  max_tokens_per_step: 50    # Maximum tokens added per step
+  auto_balance: true         # Automatically balance tree
+  balance_check_interval: 1  # Check balance every N steps
+  random_seed: null          # Set for reproducibility (null = random)
+
+# Visualization
+visualization:
+  show_tree: true            # Display tree structure
+  show_stats: true           # Display statistics
+  show_balance_bar: true     # Show token distribution bars
+  bar_width: 40              # Width of progress bars
+  use_colors: true           # Use colored output
+  delay_seconds: 0.5         # Delay between simulation steps
+
+# Output
+output_dir: "outputs"
+verbose: true
+

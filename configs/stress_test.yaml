@@ -1,0 +1,28 @@
+# Traffic Tree - Stress Test Configuration
+# High load scenario for testing scalability
+
+tree:
+  initial_levels: 5          # Start with larger tree
+  token_threshold: 50        # Lower threshold = more balancing
+  max_depth: 25
+  min_tokens_per_leaf: 0
+  max_tokens_per_leaf: 1000
+
+simulation:
+  min_tokens_per_step: 20    # Higher minimum load
+  max_tokens_per_step: 100   # Higher maximum load
+  auto_balance: true
+  balance_check_interval: 1
+  random_seed: 42            # Fixed seed for reproducibility
+
+visualization:
+  show_tree: false           # Skip tree display for performance
+  show_stats: true
+  show_balance_bar: true
+  bar_width: 40
+  use_colors: true
+  delay_seconds: 0.0         # No delay for stress testing
+
+output_dir: "outputs/stress_test"
+verbose: false
+
