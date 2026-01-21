@@ -1,8 +1,8 @@
-# Traffic Tree - Default Configuration
+# Traffic Tree - Default Configuration (HW10 Compliant)
 
 # Binary Tree Structure
 tree:
-  initial_levels: 4          # Start with 4 levels (15 nodes)
+  initial_levels: 6          # 6 levels = 63 nodes (2^6 - 1) as per HW10
   token_threshold: 100       # Threshold for triggering expansion
   max_depth: 20              # Maximum allowed tree depth
   min_tokens_per_leaf: 0     # Minimum tokens per leaf

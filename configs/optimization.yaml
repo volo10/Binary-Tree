@@ -1,0 +1,49 @@
+# Optimization Configuration (HW10 Appendix A)
+
+# Agent Allocation LP Parameters
+optimization:
+  energy_budget: 700.0       # Maximum energy consumption
+  time_budget: 80.0          # Maximum time allowed
+  solver_time_limit: 300     # Max solving time (seconds)
+  solver: null               # null = CBC (default), or "GLPK", "CPLEX", etc.
+
+# Agent Pool Configuration
+agents:
+  total_count: 16            # Total number of agents (16 terminals as per HW10)
+
+  # Agent type distribution
+  coordinators:
+    count: 2
+    capacity: 8
+    energy_cost: 15.0
+    time_cost: 5.0
+
+  processors:
+    count: 4
+    capacity: 6
+    energy_cost: 10.0
+    time_cost: 3.0
+
+  workers:
+    count: 10
+    capacity: 4
+    energy_cost: 5.0
+    time_cost: 1.5
+
+# Sensitivity Analysis
+sensitivity:
+  energy_range: [300.0, 1200.0]
+  time_range: [40.0, 150.0]
+  capacity_range: [1, 15]
+  analysis_steps: 10
+
+# Node Configuration
+nodes:
+  levels: 6                  # 2^6 - 1 = 63 nodes
+  weight_decay: 0.5          # Weight decay factor per level
+
+  # Specialization by level
+  level_specializations:
+    1-2: "coordinator"       # Top levels need coordinators
+    3-4: "processor"         # Middle levels need processors
+    5-6: "worker"            # Bottom levels need workers

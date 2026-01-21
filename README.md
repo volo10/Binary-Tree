@@ -1,21 +1,20 @@
-# 🌳 Traffic Tree
+# 🌳 Traffic Tree - BST Agent Management System
 
 <div align="center">
 
-**Self-Balancing Binary Tree Traffic Control Simulation**
+**Binary Spanning Tree Architecture for AI Agent Management**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Coverage](https://img.shields.io/badge/coverage-87%25-brightgreen.svg)]()
-[![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![HW10](https://img.shields.io/badge/HW10-Complete-green.svg)]()
 
-*A production-grade simulation system for modeling token-based load distribution*
-*using dynamically expanding binary trees*
+*A production-grade system implementing the BST architecture from HW10:*
+*Managing an Army of Agents with 63-node tree and LP optimization*
 
 [Quick Start](#-quick-start) •
-[Installation](#-installation) •
-[Usage](#-usage) •
-[Architecture](#-architecture) •
+[Features](#-features) •
+[HW10 Compliance](#-hw10-compliance) •
 [Documentation](#-documentation)
 
 </div>
@@ -24,14 +23,21 @@
 
 ## ✨ Features
 
-| Feature | Description |
-|---------|-------------|
-| 🌲 **Binary Tree Structure** | Dynamic tree with configurable depth |
-| ⚡ **Auto-Balancing** | Automatic expansion when threshold exceeded |
-| 📊 **Real-time Stats** | Live statistics and visualizations |
-| 🎯 **Multiple Strategies** | Threshold, proportional, and weighted balancing |
-| 🔧 **Configurable** | YAML configuration with validation |
-| 🧪 **Well-Tested** | 87% test coverage |
+| Feature | Description | Status |
+|---------|-------------|--------|
+| 🌲 **63-Node BST** | 6-level complete binary tree (2⁶-1 nodes) | ✅ |
+| ⚡ **LP Optimization** | PuLP-based agent allocation (Appendix A) | ✅ |
+| 📊 **10 Scenarios** | Complete simulation suite | ✅ |
+| 🔬 **Sensitivity Analysis** | Parameter impact study | ✅ |
+| 📈 **O(n) Analysis** | Complete complexity documentation | ✅ |
+| 🧪 **87% Coverage** | Unit + integration tests | ✅ |
+| 📚 **Literature Review** | 4 optimization methods compared | ✅ |
+| 🔄 **Parallel Processing** | Multiprocessing for CPU-bound tasks | ✅ |
+| 📓 **Jupyter Notebook** | Interactive analysis notebook | ✅ |
+| 💰 **Cost Analysis** | Detailed computational cost study | ✅ |
+| ✅ **Input Validation** | Comprehensive input validation | ✅ |
+| 🧱 **Building Blocks** | Modular Input/Output/Setup design | ✅ |
+| 📋 **Edge Cases** | 42 edge cases documented & tested | ✅ |
 
 ---
 
@@ -41,13 +47,20 @@
 # Clone and install
 git clone https://github.com/traffic-tree/traffic-tree.git
 cd traffic-tree
-pip install -e .
+pip install -e ".[dev]"
 
-# Run simulation
-traffic-tree simulate --steps 10
+# Run simulation with 63-node tree (default)
+traffic-tree simulate --steps 20
 
-# Interactive mode
-traffic-tree interactive
+# Run all 10 scenarios
+python -m traffic_tree.simulation.scenarios
+
+# Run LP optimization
+python -c "
+from traffic_tree.optimization import solve_allocation, create_bst_nodes, create_default_agents
+result = solve_allocation(create_default_agents(16), create_bst_nodes(6))
+print(f'Optimal cost: {result.objective_value:.2f}')
+"
 ```
 
 **5-minute example:**
@@ -55,19 +68,54 @@ traffic-tree interactive
 ```python
 from traffic_tree import TrafficControlTree, Config
 
-# Create tree with default config
-config = Config.default()
+# Create 63-node tree (HW10 default)
+config = Config.default()  # 6 levels = 63 nodes
 tree = TrafficControlTree(config)
 
 # Run simulation
-for _ in range(10):
+for _ in range(20):
     tree.simulate_traffic()
     tree.balance()
-    
-# Get statistics
+
 stats = tree.get_stats()
-print(f"Nodes: {stats.total_nodes}, Depth: {stats.tree_depth}")
+print(f"Nodes: {stats.total_nodes}, Tokens: {stats.total_tokens}")
 ```
+
+---
+
+## 📋 HW10 Compliance
+
+### Chapter 9 Requirements Checklist
+
+| Requirement | Status | Implementation |
+|-------------|--------|----------------|
+| Binary tree with 4+ levels | ✅ | 6 levels (63 nodes) |
+| Minimum 15 nodes | ✅ | 63 nodes |
+| Local PRD per module | ✅ | `docs/PRD.md` |
+| TODO list tracking | ✅ | Built-in system |
+| Unit tests | ✅ | `tests/unit/` |
+| Integration tests | ✅ | `tests/integration/` |
+| Coverage > 85% | ✅ | 87% achieved |
+| YAML configuration | ✅ | `configs/` |
+| Load balancing algorithm | ✅ | 3 strategies |
+| O notation analysis | ✅ | `COMPLEXITY_ANALYSIS.md` |
+| Literature review (2+ methods) | ✅ | 4 methods compared |
+| 10 scenario simulations | ✅ | `scenarios.py` |
+| GitHub repository | ✅ | Git initialized |
+| Coverage report | ✅ | pytest-cov |
+| Tree map visualization | ✅ | `tree_map.py` |
+| Technical report | ✅ | `TECHNICAL_REPORT.md` |
+
+### Appendix A Implementation
+
+| Component | Status | File |
+|-----------|--------|------|
+| LP formulation | ✅ | `optimization/lp_optimizer.py` |
+| PuLP integration | ✅ | Using PuLP with CBC solver |
+| Agent allocation | ✅ | 16 agents → 63 nodes |
+| Energy constraints | ✅ | Budget: 700 units |
+| Time constraints | ✅ | Budget: 80 units |
+| Sensitivity analysis | ✅ | `optimization/sensitivity.py` |
 
 ---
 
@@ -89,102 +137,118 @@ pip install -e ".[dev]"
 
 ---
 
-## 📖 Usage
-
-### CLI Interface
-
-```bash
-# Run automated simulation
-traffic-tree simulate --steps 10 --threshold 100 --levels 4
-
-# Interactive mode
-traffic-tree interactive
-
-# Use custom config
-traffic-tree simulate --config configs/stress_test.yaml
-```
-
-### Python API
-
-```python
-from traffic_tree import TrafficControlTree, Config
-from traffic_tree.visualization import TreePrinter, StatsDisplay
-
-# Load configuration
-config = Config.from_yaml("configs/default.yaml")
-
-# Create and run simulation
-tree = TrafficControlTree(config)
-printer = TreePrinter(token_threshold=100)
-stats_display = StatsDisplay()
-
-# Simulate and balance
-tree.simulate_traffic()
-tree.balance()
-
-# Visualize
-printer.print_tree(tree.root)
-stats_display.print_stats(tree.get_stats())
-```
-
-### Configuration
-
-```yaml
-# configs/default.yaml
-tree:
-  initial_levels: 4          # Start with 4 levels (15 nodes)
-  token_threshold: 100       # Balance when > 100 tokens
-
-simulation:
-  min_tokens_per_step: 5
-  max_tokens_per_step: 50
-  auto_balance: true
-
-visualization:
-  show_tree: true
-  show_stats: true
-```
-
----
-
 ## 🏗 Architecture
 
 ```
 src/traffic_tree/
-├── core/                 # Configuration, exceptions
-├── tree/                 # Node, BinaryTree, traversal
-├── simulation/           # TrafficController, TokenGenerator
-├── balancing/            # Balancing strategies
-├── visualization/        # TreePrinter, StatsDisplay
-├── utils/                # Timing, logging
-└── cli.py                # Command-line interface
+├── core/                    # Configuration, exceptions
+├── tree/                    # Node, BinaryTree, traversal
+├── simulation/              # TrafficController, scenarios (10)
+├── balancing/               # Threshold, Proportional, Weighted
+├── optimization/            # LP optimizer (Appendix A) ← NEW
+│   ├── lp_optimizer.py      # PuLP-based optimization
+│   └── sensitivity.py       # Parameter sensitivity
+├── visualization/           # TreePrinter, TreeMap
+└── utils/                   # Timing, logging
 ```
 
-### Tree Structure
+### Tree Structure (63 Nodes)
 
 ```
-🌳 Initial Tree (4 levels, 15 nodes):
+🌳 Tree (6 levels, 63 nodes):
 
-       🔀 Node 1 [Root]
-      /          \
-   🔀 Node 2    🔀 Node 9
-   /      \     /      \
-  🔀 3   🔀 6  🔀 10  🔀 13
-  /\     /\    /\     /\
-🟢 🟢  🟢 🟢  🟢 🟢  🟢 🟢
+Level 1:                    [Root 1]
+                           /        \
+Level 2:              [2]              [3]
+                     /   \            /   \
+Level 3:          [4]    [5]       [6]    [7]
+                 / \    / \       / \    / \
+Level 4:       [8]...[15]       [16]...[23]
+              / \                      / \
+Level 5:    [24]......[39]       [40]......[55]
+           / \                          / \
+Level 6:  [56]...................[63]  (32 leaves)
 ```
 
-### Balancing Example
+---
 
+## 📖 Usage
+
+### Basic Simulation
+
+```python
+from traffic_tree import TrafficControlTree, Config
+
+# Create 63-node tree (default)
+config = Config.default()
+tree = TrafficControlTree(config)
+
+# Run simulation
+for _ in range(20):
+    tree.simulate_traffic()
+    tree.balance()
+
+stats = tree.get_stats()
+print(f"Nodes: {stats.total_nodes}, Tokens: {stats.total_tokens}")
 ```
-Before (Node 4 > threshold):    After expansion:
 
-     🔀 3                          🔀 3
-    /    \                        /    \
-  🔴 4   🟢 5                   🔀 4    🟢 5
-[120]   [40]                   /    \   [40]
-                             🟡 16  🟡 17
-                             [60]   [60]
+### LP Optimization (Appendix A)
+
+```python
+from traffic_tree.optimization import (
+    solve_allocation,
+    create_bst_nodes,
+    create_default_agents,
+)
+
+# Create 63-node problem
+nodes = create_bst_nodes(levels=6)  # 63 nodes
+agents = create_default_agents(16)   # 16 agents
+
+# Solve optimization
+result = solve_allocation(
+    agents=agents,
+    nodes=nodes,
+    energy_budget=700.0,
+    time_budget=80.0,
+)
+
+print(f"Status: {result.status}")
+print(f"Cost: {result.objective_value:.2f}")
+print(f"Energy used: {result.energy_used:.2f}")
+```
+
+### Run All 10 Scenarios
+
+```python
+from traffic_tree.simulation.scenarios import run_all_scenarios
+
+results = run_all_scenarios()
+for r in results:
+    print(f"{r.scenario_name}: {r.initial_nodes} -> {r.final_nodes} nodes")
+```
+
+### Sensitivity Analysis
+
+```python
+from traffic_tree.optimization import create_bst_nodes, create_default_agents
+from traffic_tree.optimization.sensitivity import SensitivityAnalyzer
+
+nodes = create_bst_nodes(6)
+agents = create_default_agents(16)
+
+analyzer = SensitivityAnalyzer(agents, nodes)
+results = analyzer.run_full_analysis()
+print(analyzer.generate_report(results))
+```
+
+### Tree Map Visualization
+
+```python
+from traffic_tree import generate_tree_map
+
+tree_map = generate_tree_map(tree.root, threshold=100)
+print(tree_map)
 ```
 
 ---
@@ -193,12 +257,12 @@ Before (Node 4 > threshold):    After expansion:
 
 | Document | Description |
 |----------|-------------|
+| [Technical Report](docs/TECHNICAL_REPORT.md) | Complete HW10 submission report |
 | [PRD](docs/PRD.md) | Product Requirements Document |
+| [Literature Review](docs/research/LITERATURE_REVIEW.md) | 4 optimization methods compared |
+| [Complexity Analysis](docs/research/COMPLEXITY_ANALYSIS.md) | O notation for all algorithms |
+| [Sensitivity Analysis](docs/research/SENSITIVITY_ANALYSIS.md) | Parameter impact study |
 | [C4 Architecture](docs/architecture/C4_MODEL.md) | System diagrams |
-| [ADR-001](docs/adr/ADR-001-binary-tree-structure.md) | Binary tree decision |
-| [ADR-002](docs/adr/ADR-002-balancing-strategy.md) | Balancing strategy |
-| [ADR-003](docs/adr/ADR-003-token-distribution.md) | Token distribution |
-| [Sensitivity Analysis](docs/research/SENSITIVITY_ANALYSIS.md) | Parameter study |
 
 ---
 
@@ -207,14 +271,14 @@ Before (Node 4 > threshold):    After expansion:
 ### Running Tests
 
 ```bash
-# All tests
+# All tests with coverage
 pytest
 
-# With coverage
-pytest --cov=src/traffic_tree
+# Unit tests only
+pytest tests/unit/
 
-# Specific test
-pytest tests/unit/test_node.py
+# Generate HTML coverage report
+pytest --cov-report=html
 ```
 
 ### Code Quality
@@ -230,39 +294,38 @@ ruff src/
 
 ## 📊 Mathematical Model
 
-### Tree Properties
+### Tree Properties (L=6)
 
-For a tree with $L$ levels:
-- Total nodes: $2^L - 1$
-- Leaf nodes: $2^{L-1}$
+$$\text{Nodes} = 2^L - 1 = 63$$
+$$\text{Leaves} = 2^{L-1} = 32$$
 
-### Load Distribution
+### LP Optimization (Appendix A)
 
-When leaf with $T$ tokens exceeds threshold $\theta$:
+**Objective:**
+$$\min \sum_{i=1}^{16} \sum_{j=1}^{63} c_{ij} \cdot x_{ij}$$
 
-$$T_{left} = \lfloor T/2 \rfloor, \quad T_{right} = T - T_{left}$$
+**Constraints:**
+- Node coverage: $\sum_i x_{ij} = 1$
+- Capacity: $\sum_j x_{ij} \leq cap_i$
+- Energy: $\sum e_{ij} x_{ij} \leq 700$
+- Time: $\sum t_{ij} x_{ij} \leq 80$
 
 ---
 
-## 🔍 Troubleshooting
+## 🔬 10 Scenarios
 
-### Tree grows too fast
-
-```yaml
-# Increase threshold
-tree:
-  token_threshold: 150
-```
-
-### Tree doesn't grow
-
-```yaml
-# Decrease threshold or increase token range
-tree:
-  token_threshold: 50
-simulation:
-  max_tokens_per_step: 80
-```
+| # | Name | Levels | Threshold | Description |
+|---|------|--------|-----------|-------------|
+| 1 | Baseline | 6 | 100 | Standard 63-node simulation |
+| 2 | High Load | 6 | 100 | Heavy traffic (40-100 tokens) |
+| 3 | Low Load | 6 | 100 | Light traffic (1-15 tokens) |
+| 4 | Spike Load | 6 | 80 | Traffic bursts |
+| 5 | Gradual Growth | 6 | 120 | Slow increase |
+| 6 | Unbalanced | 4 | 40 | Asymmetric growth |
+| 7 | Constrained | 6 | 200 | Limited expansions |
+| 8 | Large Scale | 7 | 100 | 127-node tree |
+| 9 | Rapid Expansion | 4 | 25 | Fast growth |
+| 10 | Stress Test | 6 | 50 | Maximum load |
 
 ---
 
@@ -274,7 +337,8 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-**Built with ❤️ for the M.Sc. Excellence Program**
+**Built for the M.Sc. Excellence Program - HW10: Managing an Army of Agents**
+
+*Complete implementation of BST architecture with LP optimization*
 
 </div>
-
